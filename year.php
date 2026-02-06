@@ -1,0 +1,11 @@
+<?php
+include 'db.php';
+
+$sql = "SELECT name, YEAR(hire_date) AS hire_year FROM employees";
+$result = $conn->query($sql);
+
+echo "<h3>Employee Hire Years</h3>";
+while ($row = $result->fetch_assoc()) {
+    echo $row['name'] . " - " . $row['hire_year'] . "<br>";
+}
+?>
